@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Admin — Logs{% endblock %}
+{% block content %}
+<h3>Application Logs</h3>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-header text-danger"><strong>V13 — Environment Variables (debug exposure)</strong></div>
+  <div class="card-body">
+    <table class="table table-sm table-bordered mb-0">
+      <thead class="table-light"><tr><th>Key</th><th>Value</th></tr></thead>
+      <tbody>
+        {% for k, v in env.items() %}
+        <tr><td><code>{{ k }}</code></td><td><code>{{ v }}</code></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header">Audit Log</div>
+  <div class="card-body p-0">
+    {% if logs %}
+    <table class="table table-hover mb-0">
+      <thead class="table-light"><tr><th>#</th><th>User</th><th>Action</th><th>Detail</th><th>IP</th><th>Time</th></tr></thead>
+      <tbody>
+        {% for l in logs %}
+        <tr>
+          <td>{{ l.id }}</td>
+          <td>{{ l.user_id }}</td>
+          <td>{{ l.action }}</td>
+          <td>{{ l.detail }}</td>
+          <td>{{ l.ip }}</td>
+          <td>{{ l.created_at }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="p-3 text-muted">No log entries.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

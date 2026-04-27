@@ -1,0 +1,26 @@
+services:
+  pentarget:
+    build:
+      context: .
+      args:
+        FLAG: "${FLAG:-FLAG{pentarget_default_flag_change_at_build_time}}"
+    image: pentarget:latest
+    container_name: pentarget
+    ports:
+      - "8080:8080"
+    environment:
+      - FLASK_ENV=production
+      - DB_PATH=/app/data/corpvault.db
+    volumes:
+      - pentarget_data:/app/data
+      - pentarget_uploads:/app/static/uploads
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pentarget_data:
+  pentarget_uploads:

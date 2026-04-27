@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-dark text-white"><strong>Employee Login</strong></div>
+      <div class="card-body">
+        <form method="POST" action="/auth/login">
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" autofocus required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required>
+          </div>
+          <button type="submit" class="btn btn-dark w-100">Sign In</button>
+        </form>
+        <hr>
+        <a href="/auth/forgot" class="text-muted small">Forgot password?</a>
+        &nbsp;·&nbsp;
+        <a href="/auth/register" class="text-muted small">Create account</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Forgot Password{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-header"><strong>Password Reset</strong></div>
+      <div class="card-body">
+        <form method="POST" action="/auth/forgot">
+          <div class="mb-3">
+            <label class="form-label">Email address</label>
+            <input type="email" name="email" class="form-control" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Send Reset Link</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

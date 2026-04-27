@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Admin — Network Ping{% endblock %}
+{% block content %}
+<h3>&#x1F4E1; Network Ping Tool</h3>
+<div class="alert alert-info">
+  Runs <code>ping -c 2 &lt;host&gt;</code> on the server. V12: host is not sanitised.
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <form method="POST" action="/admin/ping" class="d-flex gap-2">
+      <input type="text" name="host" class="form-control" placeholder="127.0.0.1"
+             value="{{ request.form.get('host', '') }}">
+      <button type="submit" class="btn btn-danger">Run</button>
+    </form>
+    <div class="form-text text-muted mt-1">
+      Example exploit: <code>127.0.0.1; cat /flag</code>
+    </div>
+  </div>
+</div>
+
+{% if output %}
+<div class="card shadow-sm">
+  <div class="card-header">Output</div>
+  <div class="card-body">
+    <pre>{{ output }}</pre>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

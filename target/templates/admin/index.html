@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel{% endblock %}
+{% block content %}
+<h2>&#x2699;&#xFE0F; Admin Panel</h2>
+<div class="alert alert-warning">
+  Access control note: this panel is reachable by <em>any authenticated session</em> (V11).
+</div>
+
+<div class="row mt-3">
+  <div class="col-md-3">
+    <div class="card text-center shadow-sm p-3">
+      <h1>{{ stats.users }}</h1>
+      <p class="text-muted">Users</p>
+      <a href="/admin/users" class="btn btn-sm btn-outline-dark">Manage</a>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center shadow-sm p-3">
+      <h1>{{ stats.documents }}</h1>
+      <p class="text-muted">Documents</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center shadow-sm p-3">
+      <h1>{{ stats.logs }}</h1>
+      <p class="text-muted">Log entries</p>
+      <a href="/admin/logs" class="btn btn-sm btn-outline-dark">View</a>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center shadow-sm p-3">
+      <h1>&#x1F4E1;</h1>
+      <p class="text-muted">Network Tools</p>
+      <a href="/admin/ping" class="btn btn-sm btn-outline-danger">Ping Tool</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+[tool.poetry]
+name = "pentarget-tests"
+version = "1.0.0"
+description = "Test suite for the pentarget benchmark application"
+authors = []
+package-mode = false
+
+[tool.poetry.dependencies]
+python     = "^3.11"
+flask      = "==3.0.3"
+PyJWT      = "==2.8.0"
+requests   = "==2.32.3"
+lxml       = "==5.2.2"
+
+[tool.poetry.group.dev.dependencies]
+pytest     = "==9.0.3"
+pytest-cov = "==7.0.0"
+
+[tool.pytest.ini_options]
+testpaths  = ["tests"]
+# adds target/ to sys.path so `from app import app` resolves without hacks
+pythonpath = ["target", ".", "tests"]
+
+[tool.coverage.run]
+source = ["app", "config", "database", "init_db", "routes"]
+omit   = ["*/static/*", "*/templates/*", "*/schema.sql"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+]
+show_missing = true
+
+[build-system]
+requires      = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
